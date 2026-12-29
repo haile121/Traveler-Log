@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JANNY — Travel creator journal
 
-## Getting Started
+A premium, responsive editorial travel website concept for Janny, an Ethiopian travel creator. Built with Next.js App Router, TypeScript, Tailwind CSS, Motion, React Three Fiber, Three.js and Lucide icons. The experience is frontend-only; forms use local state and do not transmit or store data.
 
-First, run the development server:
+## Run locally
+
+Requires Node.js 20.9 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in a browser. For a production check, run `npm run lint` and `npm run build`, then `npm start`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pages and interactions
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Home: cinematic introduction, interactive 3D globe, destination feature, journal stories, gallery preview, recommendations and local newsletter demo.
+- Destinations: searchable and region-filtered field guides with statically generated detail pages.
+- Stories: category-filtered editorial index and statically generated article pages.
+- Portfolio: responsive photography exhibition with a keyboard-friendly full-screen viewer.
+- About, media kit, recommendations and contact pages.
+- Search across sample destinations and stories; mobile navigation; simulated newsletter and validated contact form; print-to-PDF media kit.
 
-## Learn More
+## Content notes
 
-To learn more about Next.js, take a look at the following resources:
+- Sample stories, destinations, first-person copy, images and social destinations are demonstration content. Replace or verify them before publishing.
+- Photography is served from Unsplash image URLs and requires an internet connection. The allowed image host is configured in `next.config.ts`.
+- Media kit metrics are fictional examples and are visibly marked as demonstration data.
+- Newsletter and contact submissions are not sent to a backend. The media-kit action opens the browser print dialog so it can be saved as a PDF.
+- Social links point to platform homepages until Janny's verified profile URLs are supplied. The business email uses the reserved `.example` domain.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app`: App Router pages and global styling.
+- `src/components`: reusable navigation, forms, gallery, globe and footer.
+- `src/lib/content.ts`: editable sample destinations, stories and recommendations.
