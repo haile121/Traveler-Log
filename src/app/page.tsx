@@ -97,13 +97,13 @@ export default function Home() {
             {Array.from({ length: 2 }).map((_, index) => (
               <span className="ticker-copy" key={index}>
                 <span>Places with a pulse</span>
-                <b>✳</b>
+                <b>✈</b>
                 <span>People who stay with you</span>
-                <b>✳</b>
+                <b>✈</b>
                 <span>Stories that take the long way</span>
-                <b>✳</b>
+                <b>✈</b>
                 <span>Travel, felt not counted</span>
-                <b>✳</b>
+                <b>✈</b>
               </span>
             ))}
           </div>
