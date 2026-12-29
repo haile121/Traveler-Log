@@ -9,6 +9,7 @@ import {
   ArrowUpRight,
   Check,
   Menu,
+  Printer,
   Search,
   X,
 } from "lucide-react";
@@ -16,10 +17,12 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { destinations, portfolioImages, stories } from "@/lib/content";
 
 const navItems = [
+  ["Home", "/"],
   ["Explore", "/#destinations"],
   ["Stories", "/#stories"],
   ["About", "/about"],
   ["Journal", "/portfolio"],
+  ["Letters", "/#newsletter"],
   ["Contact", "/contact"],
 ] as const;
 
@@ -278,8 +281,8 @@ export function ContactForm() {
           <span className="eyebrow">Message received</span>
           <h3>Thank you for reaching out.</h3>
           <p>
-            This is a frontend demo, so your message has not been sent. Janny’s
-            team would be in touch here.
+            This is a frontend demo, so your message has not been sent. A live
+            site would confirm next steps here.
           </p>
           <button
             type="button"
@@ -369,20 +372,33 @@ export function ContactForm() {
 
 export function DestinationFilter() {
   const [region, setRegion] = useState("All places");
+  const [query, setQuery] = useState("");
   const options = [
     "All places",
     ...Array.from(new Set(destinations.map((place) => place.region))),
   ];
-  const shown =
-    region === "All places"
-      ? destinations
-      : destinations.filter((place) => place.region === region);
+  const term = query.trim().toLowerCase();
+  const shown = destinations.filter((place) => {
+    const matchesRegion = region === "All places" || place.region === region;
+    const matchesQuery =
+      !term ||
+      `${place.name} ${place.country} ${place.region} ${place.note}`
+        .toLowerCase()
+        .includes(term);
+    return matchesRegion && matchesQuery;
+  });
   return (
     <>
       <div className="filter-bar">
         <span className="eyebrow">A few places to begin</span>
         <div className="filter-controls">
-          <span>Filter by region</span>
+          <input
+            type="search"
+            aria-label="Search destinations"
+            placeholder="Search places…"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
           <select
             aria-label="Filter destinations by region"
             value={region}
@@ -394,35 +410,102 @@ export function DestinationFilter() {
           </select>
         </div>
       </div>
-      <div className="guide-grid">
-        {shown.map((place) => (
-          <Link
-            href={`/destinations/${place.slug}`}
-            className="guide-item"
-            key={place.slug}
-          >
-            <div className="guide-image">
-              <Image
-                src={place.image}
-                alt={place.imageAlt}
-                fill
-                sizes="(max-width: 700px) 90vw, 44vw"
-              />
-              <span className="guide-number">{place.number} / FIELD GUIDE</span>
-              <span className="guide-arrow">
-                <ArrowUpRight size={18} />
-              </span>
-            </div>
-            <div className="guide-copy">
-              <div>
-                <span className="eyebrow">{place.region}</span>
-                <h3>{place.name}</h3>
+      {shown.length ? (
+        <div className="guide-grid">
+          {shown.map((place) => (
+            <Link
+              href={`/destinations/${place.slug}`}
+              className="guide-item"
+              key={place.slug}
+            >
+              <div className="guide-image">
+                <Image
+                  src={place.image}
+                  alt={place.imageAlt}
+                  fill
+                  sizes="(max-width: 700px) 90vw, 44vw"
+                />
+                <span className="guide-number">
+                  {place.number} / FIELD GUIDE
+                </span>
+                <span className="guide-arrow">
+                  <ArrowUpRight size={18} />
+                </span>
               </div>
-              <span className="guide-count">
-                {place.highlights.length} notes <ArrowUpRight size={14} />
-              </span>
+              <div className="guide-copy">
+                <div>
+                  <span className="eyebrow">{place.region}</span>
+                  <h3>{place.name}</h3>
+                </div>
+                <span className="guide-count">
+                  {place.highlights.length} notes <ArrowUpRight size={14} />
+                </span>
+              </div>
+              <p>{place.note}</p>
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <p className="empty-results">
+          No places match that search. Try another name or region.
+        </p>
+      )}
+    </>
+  );
+}
+
+export function StoryFilter() {
+  const [category, setCategory] = useState("All stories");
+  const categories = [
+    "All stories",
+    ...Array.from(new Set(stories.map((story) => story.category))),
+  ];
+  const visibleStories =
+    category === "All stories"
+      ? stories
+      : stories.filter((story) => story.category === category);
+  return (
+    <>
+      <div className="filter-bar">
+        <span className="eyebrow">Field notes, in no particular order</span>
+        <div className="filter-controls">
+          <span>Browse by</span>
+          <select
+            aria-label="Filter stories by category"
+            value={category}
+            onChange={(event) => setCategory(event.target.value)}
+          >
+            {categories.map((item) => (
+              <option key={item}>{item}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <div className="story-index">
+        {visibleStories.map((story) => (
+          <Link
+            href={`/stories/${story.slug}`}
+            className="story-index-card"
+            key={story.slug}
+          >
+            <div className="story-index-image">
+              <Image
+                src={story.image}
+                alt={story.imageAlt}
+                fill
+                sizes="(max-width: 640px) 88vw, 30vw"
+              />
             </div>
-            <p>{place.note}</p>
+            <div className="story-meta">
+              <span>{story.category}</span>
+              <i />
+              <span>{story.date}</span>
+            </div>
+            <h3>{story.title}</h3>
+            <p>{story.excerpt}</p>
+            <span className="text-link">
+              Read the story <ArrowRight size={14} />
+            </span>
           </Link>
         ))}
       </div>
@@ -554,5 +637,43 @@ export function ScrollToTop() {
         </motion.button>
       )}
     </AnimatePresence>
+  );
+}
+
+export function ScrollProgress() {
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    const update = () => {
+      const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(scrollable > 0 ? window.scrollY / scrollable : 0);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  return (
+    <motion.div
+      className="scroll-progress"
+      aria-hidden="true"
+      style={{ scaleX: progress }}
+      transition={{ duration: 0 }}
+    />
+  );
+}
+
+export function PrintMediaKit() {
+  return (
+    <button
+      className="button button--dark"
+      type="button"
+      onClick={() => window.print()}
+    >
+      Print / save as PDF <Printer size={15} />
+    </button>
   );
 }
