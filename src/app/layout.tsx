@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { DM_Sans, Playfair_Display } from "next/font/google";
-import { ScrollToTop, SiteHeader } from "@/components/interactions";
+import {
+  ScrollProgress,
+  ScrollToTop,
+  SiteHeader,
+} from "@/components/interactions";
 import "./globals.css";
 
 const sans = DM_Sans({
@@ -20,6 +24,9 @@ export const metadata: Metadata = {
   },
   description:
     "A travel journal by Janny. Discover places, people and experiences through a different lens.",
+  icons: {
+    icon: [{ url: "/icon.jpg", type: "image/jpeg" }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -29,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#main">
           Skip to content
         </a>
+        <ScrollProgress />
         <SiteHeader />
         {children}
         <ScrollToTop />
