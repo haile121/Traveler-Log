@@ -1,19 +1,16 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useReducedMotion } from "motion/react";
 import { Suspense, useRef } from "react";
 import * as THREE from "three";
 
-const GLOBE_REVOLUTION_SECONDS = 18;
-const ORBIT_REVOLUTION_SECONDS = 14;
+const GLOBE_REVOLUTION_SECONDS = 12;
+const ORBIT_REVOLUTION_SECONDS = 8;
 
 function TravelGlobe() {
   const globe = useRef<THREE.Group>(null);
   const orbit = useRef<THREE.Group>(null);
-  const reducedMotion = useReducedMotion();
   useFrame((state, delta) => {
-    if (reducedMotion) return;
     const globeTurn =
       ((state.clock.elapsedTime % GLOBE_REVOLUTION_SECONDS) /
         GLOBE_REVOLUTION_SECONDS) *
@@ -54,12 +51,12 @@ function TravelGlobe() {
           />
         </mesh>
         <mesh scale={1.004}>
-          <sphereGeometry args={[1, 24, 16]} />
+          <sphereGeometry args={[1, 32, 24]} />
           <meshBasicMaterial
-            color="#4387ee"
+            color="#6ca3ff"
             wireframe
             transparent
-            opacity={0.16}
+            opacity={0.3}
           />
         </mesh>
         <mesh scale={1.008}>
@@ -103,7 +100,7 @@ function TravelGlobe() {
           <meshBasicMaterial color="#78a9ff" transparent opacity={0.36} />
         </mesh>
         <mesh position={[1.12, 0, 0]}>
-          <sphereGeometry args={[0.026, 16, 16]} />
+          <sphereGeometry args={[0.034, 16, 16]} />
           <meshBasicMaterial color="#e53945" />
         </mesh>
       </group>
@@ -121,6 +118,7 @@ export default function Globe() {
       <Canvas
         camera={{ position: [0, 0, 3.1], fov: 36 }}
         dpr={[1, 1.5]}
+        frameloop="always"
         gl={{ alpha: true, antialias: true }}
       >
         <Suspense fallback={null}>
