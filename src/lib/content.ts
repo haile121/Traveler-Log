@@ -35,9 +35,8 @@ export const destinations: Destination[] = [
     name: "France",
     country: "France",
     region: "Europe",
-    image:
-      "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1600&q=85",
-    imageAlt: "Paris rooftops glowing in warm evening light",
+    image: "/images/janny/paris-eiffel-portrait.jpg",
+    imageAlt: "Janny visiting the Eiffel Tower in Paris",
     note: "A city made of little moments",
     number: "02",
     description:
@@ -124,9 +123,8 @@ export const stories: Story[] = [
     category: "City notes",
     date: "September 04, 2026",
     readTime: "4 min read",
-    image:
-      "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1400&q=85",
-    imageAlt: "Paris street framed by classic architecture",
+    image: "/images/janny/paris-eiffel-back-view.jpg",
+    imageAlt: "Janny looking toward the Eiffel Tower in Paris",
     excerpt:
       "A pocket notebook, a bakery window and no particular plan. The best kind of city day.",
     body: [
@@ -141,9 +139,8 @@ export const stories: Story[] = [
     category: "Food & feeling",
     date: "August 18, 2026",
     readTime: "5 min read",
-    image:
-      "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1300&q=85",
-    imageAlt: "A table set with a colorful shared meal",
+    image: "/images/janny/poolside-meal.jpg",
+    imageAlt: "A meal enjoyed beside a swimming pool",
     excerpt:
       "The meals I remember most were never on an itinerary. They began with an invitation to sit.",
     body: [
@@ -156,40 +153,125 @@ export const stories: Story[] = [
 
 export const portfolioImages = [
   {
-    src: "https://images.unsplash.com/photo-1533050487297-09b450131914?auto=format&fit=crop&w=1200&q=85",
-    alt: "Sun-warmed highland architecture",
-    location: "Lalibela, Ethiopia",
+    src: "/images/janny/lisbon-viewpoint.jpg",
+    alt: "Janny taking in the rooftops from a Lisbon viewpoint",
+    location: "Lisbon, Portugal",
     shape: "tall",
   },
   {
-    src: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1400&q=85",
-    alt: "Mountain ridges at first light",
-    location: "Ethiopian Highlands",
-    shape: "wide",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=85",
-    alt: "Paris rooftops at dusk",
+    src: "/images/janny/paris-eiffel-portrait.jpg",
+    alt: "Janny with the Eiffel Tower in Paris",
     location: "Paris, France",
     shape: "wide",
   },
   {
-    src: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=85",
-    alt: "Elephants on the savannah",
-    location: "Kenya",
+    src: "/images/janny/ornate-columns-portrait.jpg",
+    alt: "Janny among ornate columns",
+    location: "Architecture / Field notes",
+    shape: "wide",
+  },
+  {
+    src: "/images/janny/surf-session.jpg",
+    alt: "A surf session by the water",
+    location: "A day by the water",
     shape: "tall",
   },
   {
-    src: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=85",
-    alt: "Dubai skyline in the last light",
-    location: "Dubai, UAE",
+    src: "/images/janny/poolside-meal.jpg",
+    alt: "A meal beside the pool",
+    location: "A table by the road",
     shape: "wide",
   },
   {
-    src: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85",
-    alt: "Mountain lake beneath a wide sky",
-    location: "On the road",
+    src: "/images/janny/football-trophy-gallery.jpg",
+    alt: "Janny visiting a football trophy gallery",
+    location: "Football culture",
     shape: "wide",
+  },
+  {
+    src: "/images/janny/creator-cover.jpg",
+    alt: "Janny in a travel cover image with people from different places",
+    location: "Travel / Creator cover",
+    shape: "wide",
+  },
+  ...[
+    "IMG_20261229_012508_708.jpg",
+    "IMG_20261229_012815_976.jpg",
+    "IMG_20261229_012816_128.jpg",
+    "IMG_20261229_012816_337.jpg",
+    "IMG_20261229_012816_466.jpg",
+    "IMG_20261229_012816_749.jpg",
+    "IMG_20261229_012816_913.jpg",
+    "IMG_20261229_012939_251.jpg",
+    "IMG_20261229_012939_359.jpg",
+    "IMG_20261229_013036_926.jpg",
+    "IMG_20261229_013037_623.jpg",
+    "IMG_20261229_013037_626.jpg",
+    "IMG_20261229_013129_695.jpg",
+    "IMG_20261229_013445_400.jpg",
+    "IMG_20261229_013642_106.jpg",
+    "IMG_20261229_013642_465.jpg",
+    "IMG_20261229_013642_490.jpg",
+    "IMG_20261229_013642_586.jpg",
+    "IMG_20261229_013643_053.jpg",
+    "IMG_20261229_013741_975.jpg",
+    "IMG_20261229_014135_097.jpg",
+    "IMG_20261229_014135_208.jpg",
+    "IMG_20261229_014203_745.jpg",
+    "IMG_20261229_014346_479.jpg",
+    "IMG_20261229_014350_987.jpg",
+    "IMG_20261229_014442_249.jpg",
+    "janny-portrait-city.jpg",
+    "lisbon-sunset.jpg",
+    "paris-eiffel-back-view.jpg",
+    "stadium-visit.jpg",
+    "times-square-travel.jpg",
+  ].map((file, index) => ({
+    src: `/images/janny/${file}`,
+    alt: `Travel and lifestyle photograph ${index + 7} from Janny’s archive`,
+    location: `Travel memory ${String(index + 7).padStart(2, "0")}`,
+    shape: index % 4 === 0 ? "tall" : "wide",
+  })),
+];
+
+export const creatorVideos = [
+  {
+    id: "55NFnXgW3gM",
+    title: "Inside a four-star hotel in Ethiopia",
+    description: "A hotel visit from Janny’s Ethiopia travel videos.",
+  },
+  {
+    id: "AOLeVtqO47Q",
+    title: "Apartment hunting in Dubai with Adonai",
+    description: "A Dubai apartment search with Adonai.",
+  },
+  {
+    id: "VX46tIUKyS0",
+    title: "A Dubai vlog with Adonai",
+    description: "A day exploring Dubai with Adonai.",
+  },
+];
+
+export const creatorStats = [
+  {
+    value: "80+",
+    label: "Countries visited",
+    shortLabel: "Countries",
+  },
+  {
+    value: "591K",
+    label: "YouTube subscribers",
+    shortLabel: "YouTube",
+  },
+  {
+    value: "168K",
+    label: "Instagram followers",
+    shortLabel: "Instagram",
+  },
+  {
+    value: "487K",
+    label: "TikTok followers",
+    shortLabel: "TikTok",
   },
 ];
 
